@@ -1,5 +1,5 @@
 // 圏外でも開けるようにする。保存済みの画面をすぐ出し、裏で新しい版を取得（次回起動で反映）
-const C = 'kintore-v5';
+const C = 'kintore-v6';
 const FILES = ['./', 'manifest.webmanifest', 'apple-touch-icon.png', 'icon-32.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(
   caches.open(C).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
